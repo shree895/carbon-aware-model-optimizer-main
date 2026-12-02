@@ -1,0 +1,33 @@
+
+project:
+  name: carbon_aware_search_optimization
+  experiment_id: baseline_cnn_v1
+  random_seed: 42
+
+dataset:
+  name: CIFAR10
+  num_classes: 10
+  image_size: 32
+  validation_split: 0.10
+
+model:
+  architecture: baseline_cnn
+  precision: fp32
+
+training:
+  batch_size: 64
+  epochs: 10
+  optimizer: Adam
+  learning_rate: 0.001
+
+evaluation:
+  measure_training_time: true
+  measure_training_energy: true
+  measure_inference_time: true
+  measure_inference_energy: true
+  measure_gpu_memory: true
+  measure_model_size: true
+
+environment:
+  framework: pytorch
+  device: cuda
